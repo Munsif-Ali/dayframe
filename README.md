@@ -65,6 +65,23 @@ npm test
 
 ---
 
+## Deploy an Online Demo
+
+- **GitHub Pages (Zero-Backend Browser Demo):**
+  This repo includes [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml), which builds the frontend with `VITE_DEMO_MODE=true` (a `localStorage`-backed in-browser engine pre-seeded with demo projects, tasks, focus sessions, and linked notes).
+  1. Push the repo to GitHub on `main`.
+  2. In your GitHub repo, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**.
+  3. Your interactive demo will automatically build and publish to `https://<username>.github.io/<repo>/`.
+
+- **Render (Full-Stack with SQLite):** Push this repo to GitHub, go to **Render Dashboard → New → Blueprint**, and select your `dayframe` repo. Render will build the `Dockerfile`, run the health check at `/api/v1/health`, and publish a live public URL.
+- **Docker (Any Host / Fly.io / Railway):**
+  ```bash
+  docker build -t dayframe .
+  docker run -p 3001:3001 dayframe
+  ```
+
+---
+
 ## Project Structure
 
 ```text
