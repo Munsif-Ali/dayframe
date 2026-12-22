@@ -1,4 +1,5 @@
 import type { ApiErrorEnvelope } from '../types/api';
+import { handleDemoRequest } from './demoStore';
 
 export class ApiError extends Error {
   status: number;
@@ -18,6 +19,10 @@ export async function apiFetch<T>(
   path: string,
   options: RequestInit & { signal?: AbortSignal } = {},
 ): Promise<T> {
+  if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    return handleDemoRequest<T>(path, options);
+  }
+
   const headers = new Headers(options.headers);
   if (options.body !== undefined && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json; charset=utf-8');

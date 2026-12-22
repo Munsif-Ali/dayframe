@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from './state/ThemeContext';
 import { ToastProvider } from './state/ToastContext';
@@ -22,13 +22,15 @@ const queryClient = new QueryClient({
   },
 });
 
+const Router = import.meta.env.VITE_DEMO_MODE === 'true' ? HashRouter : BrowserRouter;
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <ToastProvider>
           <FocusProvider>
-            <BrowserRouter>
+            <Router>
               <Routes>
                 <Route element={<AppShell />}>
                   <Route index element={<Navigate to="/today" replace />} />
@@ -44,7 +46,7 @@ export function App() {
                   <Route path="*" element={<Navigate to="/today" replace />} />
                 </Route>
               </Routes>
-            </BrowserRouter>
+            </Router>
           </FocusProvider>
         </ToastProvider>
       </ThemeProvider>
