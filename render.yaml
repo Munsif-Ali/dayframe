@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dayframe-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DAYFRAME_DB_PATH
+        value: /tmp/dayframe-demo.db
